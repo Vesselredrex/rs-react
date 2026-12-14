@@ -1,52 +1,20 @@
-import { useReducer, useState } from 'react';
+import { useState } from 'react';
 import { SearchBar } from './components/SearchBar';
-import { WeatherCard } from './components/WeatherCard';
 import { SavedLocations } from './components/SavedLocations';
+import { WeatherResultSection } from './components/WeatherResultSection';
+import { useSavedLocations } from './hooks/useSavedLocations';
 import { useWeather } from './hooks/useWeather';
-import { locationsReducer } from './state/locationsReducer';
 import type { WeatherQuery } from './hooks/useWeather';
-import type { SavedLocation, Units } from './types';
+import type { Units } from './types';
 
 export function App() {
   const [query, setQuery] = useState<WeatherQuery | null>(null);
   const weatherState = useWeather(query);
-  const [locations, dispatch] = useReducer(locationsReducer, []);
+  const current = weatherState.data;
+  const { locations, isCurrentSaved, saveCurrent, removeLocation } = useSavedLocations(current);
 
   function handleSearch(city: string, units: Units) {
     setQuery({ city, units });
-  }
-
-  const current = weatherState.data;
-  const isCurrentSaved =
-    current !== undefined &&
-    locations.some(
-      (location) => location.name === current.name && location.units === current.units,
-    );
-
-  function handleSave() {
-    if (current === undefined || isCurrentSaved) {
-      return;
-    }
-
-    const newLocation: SavedLocation = {
-      id: crypto.randomUUID(),
-      name: current.name,
-      latitude: current.latitude,
-      longitude: current.longitude,
-      units: current.units,
-      weather: {
-        tempC: current.temperature,
-        code: current.code,
-        fetchedAt: Date.now(),
-      },
-      status: 'success',
-    };
-
-    dispatch({ type: 'added', location: newLocation });
-  }
-
-  function handleRemove(id: string) {
-    dispatch({ type: 'removed', id });
   }
 
   return (
@@ -58,17 +26,18 @@ export function App() {
       </section>
 
       <section aria-label="Result">
-        {weatherState.status === 'idle' && <p>Enter a city</p>}
-        {weatherState.status === 'loading' && <output>Loading...</output>}
-        {weatherState.status === 'error' && <p role="alert">{weatherState.error}</p>}
-        {weatherState.status === 'success' && current && (
-          <WeatherCard weather={current} onSave={handleSave} isSaved={isCurrentSaved} />
-        )}
+        <WeatherResultSection
+          status={weatherState.status}
+          weather={current}
+          error={weatherState.error}
+          onSave={saveCurrent}
+          isSaved={isCurrentSaved}
+        />
       </section>
 
       <section aria-label="Saved locations">
         <h2>Saved locations</h2>
-        <SavedLocations locations={locations} onRemove={handleRemove} />
+        <SavedLocations locations={locations} onRemove={removeLocation} />
       </section>
     </main>
   );

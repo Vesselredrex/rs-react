@@ -84,8 +84,59 @@
 - **Concepts explained:** `<output>` is a semantic HTML element that avoids the explicit `role="status"` flagged by lint.
 - **TODO:** Justification for this choice is still owed.
 
+## 2026-12-14 — Extracting weather result UI
+
+- **Did:** Moved idle, loading, error, and success rendering into `WeatherResultSection`.
+- **Options considered:** Extract the result UI, extract saved-location logic into a custom hook, or leave the non-blocking warning. Criteria: cohesion, reuse/testability, and avoiding unnecessary props or abstractions. Reading: `docs/TASK.md` → Technical Requirements; `docs/hooks.md` → Custom Hooks.
+- **Decision & justification:** Declined — chose to extract the result UI but gave no reason. Justification still owed.
+- **Concepts explained:** A focused component can keep rendering states separate from the parent’s state-update handlers.
+- **TODO:** Re-run lint to see whether this extraction alone clears `max-lines-per-function`.
+
+## 2026-12-14 — Result component lint check
+
+- **Did:** Formatted the extracted component and reran lint; `App` still triggers `max-lines-per-function` (67 lines).
+- **Options considered:** Further extract cohesive stateful saved-location logic, or leave the non-blocking warning. Criteria: cohesion, testability, minimal abstraction, and whether a clean lint result is required now.
+- **Decision & justification:** Unresolved — next refactoring choice has not been made.
+- **Concepts explained:** Extracting JSX alone does not necessarily shorten a function when the parent still owns substantial state-update logic.
+- **TODO:** Choose whether to extract saved-location logic or accept the warning for now.
+
+## 2026-12-14 — Saved-location hook boundary
+
+- **Did:** Chose to extract saved-location state and actions into a custom hook.
+- **Options considered:** Move reducer/derived state/actions to a hook, extract only location creation into a pure helper, or accept the warning. Criteria: cohesion, testability/reuse, and avoiding needless abstraction. Reading: `docs/hooks.md` → Custom Hooks; `docs/TASK.md` → Feature 4.
+- **Decision & justification:** Declined — chose a custom hook but gave no reason. Justification still owed.
+- **Concepts explained:** Custom hooks can encapsulate stateful logic while returning values and actions to a component.
+- **TODO:** Implement the hook; justification for this choice is still owed.
+
+## 2026-12-14 — Implementing saved-location hook
+
+- **Did:** Moved saved-location reducer state, duplicate detection, save, and remove behavior from `App` into `useSavedLocations`.
+- **Options considered:** Followed the selected custom-hook boundary; retained the existing reducer and saved-location behavior.
+- **Decision & justification:** Declined — chose the custom hook but gave no reason. Justification still owed.
+- **Concepts explained:** The hook now owns the saved-list state while `App` receives the list, derived saved status, and actions.
+- **TODO:** Verify lint, tests, formatting, and build; add focused hook behavior tests after choosing the testing strategy.
+
 ## 2026-12-14 — Decision: useState vs useReducer for saved locations
 
 **Options:** A) useState with a setter in each handler; B) useReducer with one pure reducer function
 **My choice:** B — useReducer
 **Why:** The saved list has 5 different updates (add, remove, refetch start, success and error). With a reducer all of them live in one pure function, so the update logic is in one place, easy to read, and I can test it without rendering components.
+
+## 2026-12-14 — Session 4
+
+**Done:**
+
+- Added `locationsReducer` (added, removed, refetch_started/succeeded/failed)
+- Added `SavedLocations` and `SavedLocationItem` with Remove button
+- Added Save button to `WeatherCard`; the same city with the same units can't be saved twice
+
+**Notes:**
+
+- `weather.tempC` stores the temperature in the location's own units (°F for imperial), because the field name is fixed by the task; the UI shows the correct symbol from `location.units`
+
+**Learned:**
+
+- Why `key` is needed in lists: React uses it to know which item was added or removed; I use `id`, not the array index
+- Why `crypto.randomUUID()` and `Date.now()` are called in App, not in the reducer: the reducer must stay pure
+
+**2026-12-14 — Note:** The Session 4 summary and `useReducer` decision entry were added directly by the student.
