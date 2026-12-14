@@ -3,7 +3,6 @@ import { locationsReducer } from './locationsReducer';
 import type { LocationsAction } from './locationsReducer';
 import type { SavedLocation } from '../types';
 
-// Тестові дані: два збережені міста
 const london: SavedLocation = {
   id: '1',
   name: 'London',
@@ -23,7 +22,7 @@ const paris: SavedLocation = {
   status: 'success',
 };
 
-describe('locationsReducer', () => {
+describe('locationsReducer: list changes', () => {
   it('adds a new location to the end of the list', () => {
     const result = locationsReducer([london], { type: 'added', location: paris });
 
@@ -36,6 +35,25 @@ describe('locationsReducer', () => {
     expect(result).toEqual([paris]);
   });
 
+  it('does not mutate the original state', () => {
+    const state = [london];
+
+    const result = locationsReducer(state, { type: 'removed', id: '1' });
+
+    // The reducer returns a new array and leaves the old one unchanged
+    expect(result).not.toBe(state);
+    expect(state).toEqual([london]);
+  });
+
+  it('returns the same state for an unknown action', () => {
+    const state = [london];
+    const unknownAction = { type: 'unknown' } as unknown as LocationsAction;
+
+    expect(locationsReducer(state, unknownAction)).toBe(state);
+  });
+});
+
+describe('locationsReducer: refetch', () => {
   it('sets loading status and clears the old error when refetch starts', () => {
     const withError: SavedLocation = { ...london, status: 'error', error: 'Old error' };
 
@@ -43,7 +61,8 @@ describe('locationsReducer', () => {
 
     expect(result[0].status).toBe('loading');
     expect(result[0].error).toBeUndefined();
-    expect(result[1]).toBe(paris); // інше місто не змінилось
+    // The other location stays the same object
+    expect(result[1]).toBe(paris);
   });
 
   it('saves new weather and success status when refetch succeeds', () => {
@@ -71,21 +90,5 @@ describe('locationsReducer', () => {
 
     expect(result[0].status).toBe('error');
     expect(result[0].error).toBe('Could not load the weather.');
-  });
-
-  it('does not mutate the original state', () => {
-    const state = [london];
-
-    const result = locationsReducer(state, { type: 'removed', id: '1' });
-
-    expect(result).not.toBe(state); // новий масив
-    expect(state).toEqual([london]); // старий масив не змінився
-  });
-
-  it('returns the same state for an unknown action', () => {
-    const state = [london];
-    const unknownAction = { type: 'unknown' } as unknown as LocationsAction;
-
-    expect(locationsReducer(state, unknownAction)).toBe(state);
   });
 });
