@@ -663,3 +663,11 @@
 - **Decision & justification:** Declined by student — chose GitHub Pages but replied “default” and then “n/a”; justification still owed.
 - **Concepts explained:** Vite's `base` setting controls asset URL paths when the app is hosted under a repository subpath.
 - **TODO:** Configure the supplied GitHub Pages workflow; provide a one-line reason for the platform choice when ready.
+
+## 2026-12-14 — Removing the Vite base path
+
+- **Did:** Student chose to remove `base: '/rs-react/'` from `vite.config.ts`.
+- **Options considered:** Keep the repository subpath base or remove it for a root-based deployment path. Criteria: the URL path where the deployed app will be served. Reading: `docs/TASK.md` → Technical Requirements.
+- **Decision & justification:** Declined by student — chose to remove `base` but replied “n/a”; justification still owed.
+- **Concepts explained:** Without this setting, Vite emits root-based asset URLs; a deployment under a repository subpath may require a matching base path.
+- **TODO:** Confirm the deployed URL path and provide a reason for removing the base.
