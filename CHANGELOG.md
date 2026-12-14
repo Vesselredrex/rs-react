@@ -655,3 +655,11 @@
 - **Decision & justification:** Declined by student — chose A (supplied a version split into `list changes` and `refetch` describe blocks) but gave no reason. Justification still owed. Result: 0 lint warnings, tests 12/12, coverage 84.29%.
 - **Concepts explained:** Warnings don't block the commit; the earlier "lint passes" report missed these warnings because the coach's check filtered the output too narrowly.
 - **TODO:** Student picks how to handle the remaining warning and gives a reason; styling changes (`index.css`, class names, `main.tsx`) are still uncommitted.
+
+## 2026-12-14 — GitHub Pages deployment choice
+
+- **Did:** Selected GitHub Pages and provided the intended Vite base path and Actions workflow.
+- **Options considered:** GitHub Pages, Netlify, or Vercel. Criteria: repository integration, URL base path, build setup, and secrets. Reading: `docs/TASK.md` → Technical Requirements.
+- **Decision & justification:** Declined by student — chose GitHub Pages but replied “default” and then “n/a”; justification still owed.
+- **Concepts explained:** Vite's `base` setting controls asset URL paths when the app is hosted under a repository subpath.
+- **TODO:** Configure the supplied GitHub Pages workflow; provide a one-line reason for the platform choice when ready.
