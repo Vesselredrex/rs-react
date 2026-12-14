@@ -19,7 +19,7 @@ function SavedLocationItemView({ location, dispatch }: SavedLocationItemViewProp
   const unitSymbol = units === 'imperial' ? '°F' : '°C';
 
   return (
-    <li>
+    <li className="saved-card">
       <span>{name}</span> {location.status === 'loading' && <output>Updating...</output>}
       {location.status === 'error' && <span role="alert">{location.error}</span>}
       {location.weather && location.status !== 'loading' && (

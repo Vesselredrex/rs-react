@@ -613,3 +613,45 @@
 - **Decision & justification:** Student chose successful refetch: “I chose a successful refetch for the saved-location test because it checks the full cycle the feature is built for, from button click through `loading` to the updated temperature, which shows the reducer, effect and UI work together correctly.”
 - **Concepts explained:** The saved location is seeded before render, then the user action initiates the mocked forecast request and updates the visible temperature.
 - **TODO:** None for this decision.
+
+**2026-12-14 — Note:** Student asked the coach to design and write all of the app's HTML/CSS styling at once. Declined; continued with the styling-approach decision.
+
+## 2026-12-14 — App layout
+
+- **Did:** Student chose the dashboard layout. No CSS written yet; the app currently has no stylesheet.
+- **Options considered:** Single column; two columns (search + result | saved list); search + result on top with saved locations as a wrapping card grid below. Criteria: how saved locations scale as the list grows, use of wide screens, behaviour on narrow screens.
+- **Decision & justification:** Student chose the card grid: “сітка, бо так красивіше” (a grid looks nicer).
+- **Concepts explained:** In Vite, CSS is connected by importing the file from a TS module (`import './x.css'`), not with a `<link>` in `index.html`.
+- **TODO:** Student picks a CSS organization (one global file / per-component files / CSS Modules) with a reason; then styles one block at a time.
+
+## 2026-12-14 — CSS organization
+
+- **Did:** Created an empty `src/index.css` and imported it in `src/main.tsx`. No styles written yet.
+- **Options considered:** A) one global `src/index.css` imported in `main.tsx`; B) a separate `.css` file next to each component; C) CSS Modules (`*.module.css`). Criteria: class-name collisions (e.g. `.card` in two components), where a component's styles are easy to find, number of files to maintain. Reading: Vite docs → Features → CSS / CSS Modules.
+- **Decision & justification:** Declined by student — chose A (one global file) but gave no reason. Justification still owed.
+- **Concepts explained:** An imported CSS file applies globally, so class names must be unique across the whole app.
+- **TODO:** Student styles the saved-locations list as a card grid (first block); justification for A still owed.
+
+## 2026-12-14 — Worked example: saved-locations card grid
+
+- **Did:** Coach wrote one small worked example after the student said they had nothing written and asked for all of the styling ("напиши усе"). Added `saved-list` and `saved-card` classes and their rules in `src/index.css`. The rest of the styling was declined, so the student styles the other blocks by analogy.
+- **Options considered:** Follows the logged layout (card grid) and CSS organization (one global file) decisions.
+- **Decision & justification:** Declined by student — asked for the whole design to be written. Only this one block was provided as an example.
+- **Concepts explained:** `repeat(auto-fill, minmax(200px, 1fr))` makes as many columns as fit, each at least 200px wide. `list-style/margin/padding: 0` removes the browser's default list styling. `flex-direction: column` stacks the card content vertically.
+- **TODO:** Student styles the next block themselves (search form, then result card); justification for the CSS organization choice still owed.
+
+## 2026-12-14 — Reducer unit tests
+
+- **Did:** Created `src/state/locationsReducer.test.ts` from code the student supplied: 7 tests covering `added`, `removed`, `refetch_started` (clears the old error), `refetch_succeeded`, `refetch_failed`, no mutation of the original state, and an unknown action. Tests 12/12 pass; statement coverage went from 79.33% to 84.29%, so `pnpm coverage` passes again. The reducer is at 100% statements.
+- **Options considered:** A) reducer unit tests; B) Error Boundary fallback test; C) failed refetch in `SavedLocationItem`. Criteria: what the task requires explicitly, uncovered lines in the coverage report, and what is easiest to test in isolation. Reading: `docs/README.md` → Vitest / RTL.
+- **Decision & justification:** Declined by student — chose A (by supplying the reducer tests) but gave no reason. Justification still owed.
+- **Concepts explained:** A pure reducer can be tested by calling it directly with a state and an action, with no rendering.
+- **TODO:** Student explains why `toBe` (same reference) is used for the unchanged city and for the unknown action, but `toEqual` for lists; Error Boundary fallback test still missing.
+
+## 2026-12-14 — Reducer test lint warnings
+
+- **Did:** Commit `6d949dc` raised 4 Oxlint warnings in `locationsReducer.test.ts`. Coach moved the three inline comments onto their own lines (`no-inline-comments`, a mechanical fix with no design choice). One warning remains: the `describe` callback is 69 lines (`max-lines-per-function`, limit 50). Tests 12/12.
+- **Options considered:** For the remaining warning: split into several `describe` blocks (e.g. list changes vs refetch lifecycle vs purity); relax the rule for `*.test.ts` files in `.oxlintrc.json`; accept the warning. Criteria: whether the test file reads more clearly when grouped, whether a lint rule meant for app code should apply to tests, and how much config to own and defend.
+- **Decision & justification:** Declined by student — chose A (supplied a version split into `list changes` and `refetch` describe blocks) but gave no reason. Justification still owed. Result: 0 lint warnings, tests 12/12, coverage 84.29%.
+- **Concepts explained:** Warnings don't block the commit; the earlier "lint passes" report missed these warnings because the coach's check filtered the output too narrowly.
+- **TODO:** Student picks how to handle the remaining warning and gives a reason; styling changes (`index.css`, class names, `main.tsx`) are still uncommitted.

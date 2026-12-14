@@ -14,7 +14,7 @@ export function SavedLocations({ locations, dispatch }: SavedLocationsProps) {
   }
 
   return (
-    <ul>
+    <ul className="saved-list">
       {locations.map((location) => (
         <SavedLocationItem key={location.id} location={location} dispatch={dispatch} />
       ))}
