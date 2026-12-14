@@ -116,6 +116,22 @@
 - **Concepts explained:** The hook now owns the saved-list state while `App` receives the list, derived saved status, and actions.
 - **TODO:** Verify lint, tests, formatting, and build; add focused hook behavior tests after choosing the testing strategy.
 
+## 2026-12-14 — Passing reducer dispatch to saved locations
+
+- **Did:** Changed `SavedLocations` to accept the typed reducer `dispatch`; `App` now passes it through to each saved-location item for remove and refetch actions.
+- **Options considered:** Pass `dispatch` through the component tree, or keep it private in the hook and expose specific callbacks. Criteria: component coupling to reducer actions, testability, and future refetch behavior. Reading: `docs/hooks.md` → Custom Hooks; `docs/TASK.md` → Feature 4.
+- **Decision & justification:** Declined — chose to pass `dispatch` but gave no reason. Justification still owed.
+- **Concepts explained:** A typed `Dispatch<LocationsAction>` lets child components issue only actions allowed by the reducer's union type.
+- **TODO:** Verify checks; justification for this choice is still owed.
+
+## 2026-12-14 — Dispatch prop verification
+
+- **Did:** Verified the dispatch prop changes and formatted `SavedLocationItem`.
+- **Options considered:** No behavior changed during formatting.
+- **Decision & justification:** The earlier dispatch choice remains recorded; justification is still owed.
+- **Concepts explained:** The `SavedLocationItem` line-count warning is independent of the dispatch prop update and does not fail Oxlint.
+- **TODO:** Consider the `SavedLocationItem` max-lines warning separately; choose testing strategy before adding hook/component behavior tests.
+
 ## 2026-12-14 — Decision: useState vs useReducer for saved locations
 
 **Options:** A) useState with a setter in each handler; B) useReducer with one pure reducer function

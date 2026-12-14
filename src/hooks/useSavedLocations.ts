@@ -34,9 +34,5 @@ export function useSavedLocations(current: WeatherResult | undefined) {
     dispatch({ type: 'added', location: newLocation });
   }
 
-  function removeLocation(id: string) {
-    dispatch({ type: 'removed', id });
-  }
-
-  return { locations, isCurrentSaved, saveCurrent, removeLocation };
+  return { locations, isCurrentSaved, saveCurrent, dispatch };
 }

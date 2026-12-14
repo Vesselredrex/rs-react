@@ -1,12 +1,14 @@
+import type { Dispatch } from 'react';
+import type { LocationsAction } from '../state/locationsReducer';
 import type { SavedLocation } from '../types';
 import { SavedLocationItem } from './SavedLocationItem';
 
 interface SavedLocationsProps {
   locations: SavedLocation[];
-  onRemove: (id: string) => void;
+  dispatch: Dispatch<LocationsAction>;
 }
 
-export function SavedLocations({ locations, onRemove }: SavedLocationsProps) {
+export function SavedLocations({ locations, dispatch }: SavedLocationsProps) {
   if (locations.length === 0) {
     return <p>No saved locations yet</p>;
   }
@@ -14,7 +16,7 @@ export function SavedLocations({ locations, onRemove }: SavedLocationsProps) {
   return (
     <ul>
       {locations.map((location) => (
-        <SavedLocationItem key={location.id} location={location} onRemove={onRemove} />
+        <SavedLocationItem key={location.id} location={location} dispatch={dispatch} />
       ))}
     </ul>
   );

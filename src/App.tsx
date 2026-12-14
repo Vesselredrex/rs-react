@@ -11,7 +11,7 @@ export function App() {
   const [query, setQuery] = useState<WeatherQuery | null>(null);
   const weatherState = useWeather(query);
   const current = weatherState.data;
-  const { locations, isCurrentSaved, saveCurrent, removeLocation } = useSavedLocations(current);
+  const { locations, isCurrentSaved, saveCurrent, dispatch } = useSavedLocations(current);
 
   function handleSearch(city: string, units: Units) {
     setQuery({ city, units });
@@ -37,7 +37,7 @@ export function App() {
 
       <section aria-label="Saved locations">
         <h2>Saved locations</h2>
-        <SavedLocations locations={locations} onRemove={removeLocation} />
+        <SavedLocations locations={locations} dispatch={dispatch} />
       </section>
     </main>
   );
