@@ -164,3 +164,11 @@
 - **Decision & justification:** Unresolved (not student's call yet) — the refactoring choice is open, and the reason for starting the refetch from a status-driven effect has not been asked yet.
 - **Concepts explained:** A lint warning does not block the commit; only errors do.
 - **TODO:** Student picks how to handle the warning and gives a one-line reason; student explains why the `catch` checks `controller.signal.aborted`.
+
+## 2026-12-14 — SavedLocationItem line-count warning
+
+- **Did:** Student chose option C for the `max-lines-per-function` warning. Checked the scope first: moving only the status and temperature markup (about 7 lines) into a subcomponent leaves `SavedLocationItem` at roughly 60 lines, so the warning stays. No code changed yet.
+- **Options considered:** A) custom hook for the refetch effect; B) plain helper function for the async fetch-and-dispatch; C) subcomponent for part of the markup; D) accept the warning. Criteria: cohesion, overlap with `useWeather`, testability, size of the change. Reading: `docs/hooks.md` → Custom Hooks, Basic Hooks (`useEffect`).
+- **Decision & justification:** Declined by student — chose C (status + temperature subcomponent) but gave no reason. Justification still owed.
+- **Concepts explained:** The line count covers the whole function body (effect + markup), so the extracted piece has to be big enough to cut about 16 lines.
+- **TODO:** Student confirms the scope of C (as chosen, which keeps the warning, or a larger part of the markup) and gives a one-line reason.
