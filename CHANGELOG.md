@@ -25,3 +25,9 @@
 - Controlled input: the input value is stored in React state (`value={city}`), and every change updates the state through `onChange`, so React always knows what is in the field
 - Why `event.preventDefault()` in form submit: by default the browser reloads the page when a form is submitted; `preventDefault()` stops this, so the app keeps its state and handles the search with JavaScript
 - Why SearchBar keeps its own input state and only sends the final city to App: App does not need every typed letter, only the final city and units after Search is clicked; this keeps SearchBar self-contained and easier to test
+
+## 2026-12-14 — Decision: weather fetching inline vs custom hook
+
+**Options:** A) inline `useEffect` in App; B) custom hook `useWeather`
+**My choice:** B — custom hook `useWeather`
+**Why:** I want App to stay short and only show the UI, while all fetching logic (loading, error, abort) lives in one place. The hook can also be tested separately and reused later for refetching saved locations.
