@@ -1,20 +1,73 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Weather Dashboard here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
+import { useEffect, useReducer, useState } from 'react';
+import { WeatherDashboardView } from './components/WeatherDashboardView';
+import { useLocalStorage } from './hooks/useLocalStorage';
+import { useWeather } from './hooks/useWeather';
+import type { WeatherResult } from './hooks/useWeather';
+import { locationsReducer } from './state/locationsReducer';
+import type { WeatherQuery } from './hooks/useWeather';
+import type { SavedLocation, Units } from './types';
+
+function createSavedLocation(current: WeatherResult, id: string, fetchedAt: number): SavedLocation {
+  return {
+    id,
+    name: current.name,
+    latitude: current.latitude,
+    longitude: current.longitude,
+    units: current.units,
+    weather: {
+      tempC: current.temperature,
+      code: current.code,
+      fetchedAt,
+    },
+    status: 'success',
+  };
+}
+
 export function App() {
+  const [query, setQuery] = useState<WeatherQuery | null>(null);
+  const weatherState = useWeather(query);
+  const current = weatherState.data;
+  const [storedLocations, setStoredLocations] = useLocalStorage<SavedLocation[]>(
+    'weather-dashboard:saved-locations',
+    [],
+  );
+  const [locations, dispatch] = useReducer(locationsReducer, storedLocations);
+
+  useEffect(() => {
+    setStoredLocations(locations);
+  }, [locations, setStoredLocations]);
+
+  const isCurrentSaved =
+    current !== undefined &&
+    locations.some(
+      (location) => location.name === current.name && location.units === current.units,
+    );
+
+  function handleSearch(city: string, units: Units) {
+    setQuery({ city, units });
+  }
+
+  function handleSave() {
+    if (current === undefined || isCurrentSaved) {
+      return;
+    }
+
+    dispatch({
+      type: 'added',
+      location: createSavedLocation(current, crypto.randomUUID(), Date.now()),
+    });
+  }
+
   return (
-    <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <WeatherDashboardView
+      onSearch={handleSearch}
+      status={weatherState.status}
+      weather={current}
+      error={weatherState.error}
+      onSave={handleSave}
+      isSaved={isCurrentSaved}
+      locations={locations}
+      dispatch={dispatch}
+    />
   );
 }
