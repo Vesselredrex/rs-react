@@ -2,10 +2,11 @@ import type { WeatherResult } from '../hooks/useWeather';
 
 interface WeatherCardProps {
   weather: WeatherResult;
+  onSave: () => void;
+  isSaved: boolean;
 }
 
-// Лише показує погоду, без запитів і без стану
-export function WeatherCard({ weather }: WeatherCardProps) {
+export function WeatherCard({ weather, onSave, isSaved }: WeatherCardProps) {
   const unitSymbol = weather.units === 'imperial' ? '°F' : '°C';
 
   return (
@@ -14,6 +15,9 @@ export function WeatherCard({ weather }: WeatherCardProps) {
       <p>
         {weather.temperature} {unitSymbol}
       </p>
+      <button type="button" onClick={onSave} disabled={isSaved}>
+        {isSaved ? 'Saved' : 'Save location'}
+      </button>
     </article>
   );
 }
