@@ -1,20 +1,57 @@
-import { useState } from 'react';
+import { useEffect, useReducer, useState } from 'react';
 import { SearchBar } from './components/SearchBar';
 import { SavedLocations } from './components/SavedLocations';
 import { WeatherResultSection } from './components/WeatherResultSection';
-import { useSavedLocations } from './hooks/useSavedLocations';
+import { useLocalStorage } from './hooks/useLocalStorage';
 import { useWeather } from './hooks/useWeather';
+import { locationsReducer } from './state/locationsReducer';
 import type { WeatherQuery } from './hooks/useWeather';
-import type { Units } from './types';
+import type { SavedLocation, Units } from './types';
 
 export function App() {
   const [query, setQuery] = useState<WeatherQuery | null>(null);
   const weatherState = useWeather(query);
   const current = weatherState.data;
-  const { locations, isCurrentSaved, saveCurrent, dispatch } = useSavedLocations(current);
+  const [storedLocations, setStoredLocations] = useLocalStorage<SavedLocation[]>(
+    'weather-dashboard:saved-locations',
+    [],
+  );
+  const [locations, dispatch] = useReducer(locationsReducer, storedLocations);
+
+  useEffect(() => {
+    setStoredLocations(locations);
+  }, [locations, setStoredLocations]);
+
+  const isCurrentSaved =
+    current !== undefined &&
+    locations.some(
+      (location) => location.name === current.name && location.units === current.units,
+    );
 
   function handleSearch(city: string, units: Units) {
     setQuery({ city, units });
+  }
+
+  function handleSave() {
+    if (current === undefined || isCurrentSaved) {
+      return;
+    }
+
+    const newLocation: SavedLocation = {
+      id: crypto.randomUUID(),
+      name: current.name,
+      latitude: current.latitude,
+      longitude: current.longitude,
+      units: current.units,
+      weather: {
+        tempC: current.temperature,
+        code: current.code,
+        fetchedAt: Date.now(),
+      },
+      status: 'success',
+    };
+
+    dispatch({ type: 'added', location: newLocation });
   }
 
   return (
@@ -30,7 +67,7 @@ export function App() {
           status={weatherState.status}
           weather={current}
           error={weatherState.error}
-          onSave={saveCurrent}
+          onSave={handleSave}
           isSaved={isCurrentSaved}
         />
       </section>

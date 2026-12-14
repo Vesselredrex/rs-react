@@ -190,3 +190,36 @@
 - **Decision & justification:** Declined by student — chose the remaining-UI subcomponent but gave no reason. Justification still owed.
 - **Concepts explained:** Separating presentation from an effect-owning component can reduce its size while keeping data/actions typed.
 - **TODO:** Verify that Oxlint warning is gone; justification for this choice is still owed.
+
+## 2026-12-14 — Persisting saved locations
+
+- **Did:** Moved saved-location reducer ownership into `App`; initialize it from `useLocalStorage` and write reducer updates back through an effect.
+- **Options considered:** Keep reducer and persistence in `App` as requested, or keep both inside `useSavedLocations`. Criteria: single source of truth and ownership boundary. Reading: `docs/hooks.md` → Custom Hooks; `docs/TASK.md` → Features 4–5.
+- **Decision & justification:** Declined — chose reducer and persistence in `App` but gave no reason. Justification still owed.
+- **Concepts explained:** The reducer takes the initially loaded array; the effect mirrors subsequent reducer state into the reusable storage hook.
+- **TODO:** Add persistence tests after choosing the testing strategy; `App` still has a non-blocking `max-lines-per-function` warning (71 lines).
+
+## 2026-12-14 — Verifying saved-location persistence wiring
+
+- **Did:** Verified the App integration, formatted `useLocalStorage`, and ran tests, lint, formatting, and build.
+- **Options considered:** No additional implementation choice; validations show persistence wiring compiles and existing tests pass.
+- **Decision & justification:** The prior decision to keep reducer and persistence in `App` remains recorded; justification is still owed.
+- **Concepts explained:** The storage hook initializes reducer state once; the effect mirrors each updated reducer list back to the hook.
+- **TODO:** Decide whether to extract presentation from `App` to clear the 71-line warning; add persistence behavior tests.
+- Added Refetch for each saved location: the button dispatches `refetch_started`, and a `useEffect` in `SavedLocationItem` fetches fresh weather when status is `loading`
+- Cleanup with AbortController: if a location is removed during a refetch, the request is cancelled and no state update happens
+- Refetch button is disabled while loading, so there are no duplicate requests
+
+## 2026-12-14 — Session 5
+
+**Done:**
+
+- Added a reusable generic `useLocalStorage<T>` hook (works like useState, but saves to localStorage)
+- Saved locations now survive page reloads: the reducer starts from stored data, and every change is saved through the hook
+
+**Learned:**
+
+- localStorage stores only strings, so I use `JSON.stringify` to save and `JSON.parse` to read
+- Lazy initial state `useState(() => ...)` reads localStorage only once, on the first render
+- `try/catch` keeps the app working if stored data is broken or localStorage is not available
+- Generic `<T>` makes the hook reusable for any type of data
