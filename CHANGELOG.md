@@ -156,3 +156,11 @@
 - Why `crypto.randomUUID()` and `Date.now()` are called in App, not in the reducer: the reducer must stay pure
 
 **2026-12-14 — Note:** The Session 4 summary and `useReducer` decision entry were added directly by the student.
+
+## 2026-12-14 — Per-item refetch effect
+
+- **Did:** Student committed per-item refetch (`abcea53`): `SavedLocationItem` runs an effect while `status === 'loading'`, fetches with an `AbortController`, dispatches `refetch_succeeded` / `refetch_failed`, and aborts in cleanup. Oxlint passes with one warning: `SavedLocationItem` is 66 lines (`max-lines-per-function`, limit 50).
+- **Options considered:** For the warning: move the refetch effect into a custom hook; move the async fetch-and-dispatch into a plain helper outside the component; extract part of the markup into a small subcomponent; or accept the warning for now. Criteria: cohesion, whether it overlaps with `useWeather`, testability, and avoiding needless abstraction. Reading: `docs/hooks.md` → Custom Hooks and Basic Hooks (`useEffect`).
+- **Decision & justification:** Unresolved (not student's call yet) — the refactoring choice is open, and the reason for starting the refetch from a status-driven effect has not been asked yet.
+- **Concepts explained:** A lint warning does not block the commit; only errors do.
+- **TODO:** Student picks how to handle the warning and gives a one-line reason; student explains why the `catch` checks `controller.signal.aborted`.
