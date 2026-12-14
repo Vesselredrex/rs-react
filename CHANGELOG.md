@@ -172,3 +172,21 @@
 - **Decision & justification:** Declined by student — chose C (status + temperature subcomponent) but gave no reason. Justification still owed.
 - **Concepts explained:** The line count covers the whole function body (effect + markup), so the extracted piece has to be big enough to cut about 16 lines.
 - **TODO:** Student confirms the scope of C (as chosen, which keeps the warning, or a larger part of the markup) and gives a one-line reason.
+
+**2026-12-14 — Note:** The Per-item refetch effect and SavedLocationItem warning entries above were added directly by the student.
+
+## 2026-12-14 — Extracting saved-location status markup
+
+- **Did:** Extracted the loading, error, and cached-weather display into `SavedLocationStatus`.
+- **Options considered:** Extract all item UI, move the refetch effect to a custom hook, or extract only status and temperature. Criteria: cohesion, testability, and reducing the component to the lint limit. Reading: `docs/hooks.md` → Custom Hooks / Basic Hooks (`useEffect`); `docs/TASK.md` → Feature 4.
+- **Decision & justification:** Declined by student — chose status/temperature-only extraction but gave no reason. Justification still owed.
+- **Concepts explained:** Extracting a small JSX fragment clarifies rendering responsibilities but may not reduce the parent function enough to meet a line limit.
+- **TODO:** The selected narrow extraction is expected to leave the `max-lines-per-function` warning; choose whether to extract a larger unit if eliminating the warning remains the goal.
+
+## 2026-12-14 — Extracting saved-location item UI
+
+- **Did:** Moved the saved-location name, status/weather display, and refetch/remove controls into `SavedLocationItemView`, leaving `SavedLocationItem` to manage its effect and delegate rendering.
+- **Options considered:** Extract the remaining UI, move the refetch effect into a custom hook, or keep the warning. Criteria: cohesion, testability, and reducing the parent below 50 lines. Reading: `docs/hooks.md` → Custom Hooks / Basic Hooks (`useEffect`).
+- **Decision & justification:** Declined by student — chose the remaining-UI subcomponent but gave no reason. Justification still owed.
+- **Concepts explained:** Separating presentation from an effect-owning component can reduce its size while keeping data/actions typed.
+- **TODO:** Verify that Oxlint warning is gone; justification for this choice is still owed.

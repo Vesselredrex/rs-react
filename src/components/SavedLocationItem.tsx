@@ -9,9 +9,45 @@ interface SavedLocationItemProps {
   dispatch: Dispatch<LocationsAction>;
 }
 
-export function SavedLocationItem({ location, dispatch }: SavedLocationItemProps) {
-  const { id, name, latitude, longitude, units, status } = location;
+interface SavedLocationItemViewProps {
+  location: SavedLocation;
+  dispatch: Dispatch<LocationsAction>;
+}
+
+function SavedLocationItemView({ location, dispatch }: SavedLocationItemViewProps) {
+  const { id, name, status, units } = location;
   const unitSymbol = units === 'imperial' ? '°F' : '°C';
+
+  return (
+    <li>
+      <span>{name}</span> {location.status === 'loading' && <output>Updating...</output>}
+      {location.status === 'error' && <span role="alert">{location.error}</span>}
+      {location.weather && location.status !== 'loading' && (
+        <span>
+          {location.weather.tempC} {unitSymbol}
+        </span>
+      )}{' '}
+      <button
+        type="button"
+        aria-label={`Refetch ${name}`}
+        disabled={status === 'loading'}
+        onClick={() => dispatch({ type: 'refetch_started', id })}
+      >
+        Refetch
+      </button>{' '}
+      <button
+        type="button"
+        aria-label={`Remove ${name}`}
+        onClick={() => dispatch({ type: 'removed', id })}
+      >
+        Remove
+      </button>
+    </li>
+  );
+}
+
+export function SavedLocationItem({ location, dispatch }: SavedLocationItemProps) {
+  const { id, latitude, longitude, units, status } = location;
 
   useEffect(() => {
     if (status !== 'loading') {
@@ -48,30 +84,5 @@ export function SavedLocationItem({ location, dispatch }: SavedLocationItemProps
     };
   }, [status, id, latitude, longitude, units, dispatch]);
 
-  return (
-    <li>
-      <span>{name}</span> {status === 'loading' && <output>Updating...</output>}
-      {status === 'error' && <span role="alert">{location.error}</span>}
-      {location.weather && status !== 'loading' && (
-        <span>
-          {location.weather.tempC} {unitSymbol}
-        </span>
-      )}{' '}
-      <button
-        type="button"
-        aria-label={`Refetch ${name}`}
-        disabled={status === 'loading'}
-        onClick={() => dispatch({ type: 'refetch_started', id })}
-      >
-        Refetch
-      </button>{' '}
-      <button
-        type="button"
-        aria-label={`Remove ${name}`}
-        onClick={() => dispatch({ type: 'removed', id })}
-      >
-        Remove
-      </button>
-    </li>
-  );
+  return <SavedLocationItemView location={location} dispatch={dispatch} />;
 }
