@@ -1,12 +1,27 @@
 import { useEffect, useReducer, useState } from 'react';
-import { SearchBar } from './components/SearchBar';
-import { SavedLocations } from './components/SavedLocations';
-import { WeatherResultSection } from './components/WeatherResultSection';
+import { WeatherDashboardView } from './components/WeatherDashboardView';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { useWeather } from './hooks/useWeather';
+import type { WeatherResult } from './hooks/useWeather';
 import { locationsReducer } from './state/locationsReducer';
 import type { WeatherQuery } from './hooks/useWeather';
 import type { SavedLocation, Units } from './types';
+
+function createSavedLocation(current: WeatherResult, id: string, fetchedAt: number): SavedLocation {
+  return {
+    id,
+    name: current.name,
+    latitude: current.latitude,
+    longitude: current.longitude,
+    units: current.units,
+    weather: {
+      tempC: current.temperature,
+      code: current.code,
+      fetchedAt,
+    },
+    status: 'success',
+  };
+}
 
 export function App() {
   const [query, setQuery] = useState<WeatherQuery | null>(null);
@@ -37,45 +52,22 @@ export function App() {
       return;
     }
 
-    const newLocation: SavedLocation = {
-      id: crypto.randomUUID(),
-      name: current.name,
-      latitude: current.latitude,
-      longitude: current.longitude,
-      units: current.units,
-      weather: {
-        tempC: current.temperature,
-        code: current.code,
-        fetchedAt: Date.now(),
-      },
-      status: 'success',
-    };
-
-    dispatch({ type: 'added', location: newLocation });
+    dispatch({
+      type: 'added',
+      location: createSavedLocation(current, crypto.randomUUID(), Date.now()),
+    });
   }
 
   return (
-    <main className="app">
-      <h1>Weather Dashboard</h1>
-
-      <section aria-label="Search">
-        <SearchBar onSearch={handleSearch} />
-      </section>
-
-      <section aria-label="Result">
-        <WeatherResultSection
-          status={weatherState.status}
-          weather={current}
-          error={weatherState.error}
-          onSave={handleSave}
-          isSaved={isCurrentSaved}
-        />
-      </section>
-
-      <section aria-label="Saved locations">
-        <h2>Saved locations</h2>
-        <SavedLocations locations={locations} dispatch={dispatch} />
-      </section>
-    </main>
+    <WeatherDashboardView
+      onSearch={handleSearch}
+      status={weatherState.status}
+      weather={current}
+      error={weatherState.error}
+      onSave={handleSave}
+      isSaved={isCurrentSaved}
+      locations={locations}
+      dispatch={dispatch}
+    />
   );
 }

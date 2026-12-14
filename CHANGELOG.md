@@ -206,6 +206,30 @@
 - **Decision & justification:** The prior decision to keep reducer and persistence in `App` remains recorded; justification is still owed.
 - **Concepts explained:** The storage hook initializes reducer state once; the effect mirrors each updated reducer list back to the hook.
 - **TODO:** Decide whether to extract presentation from `App` to clear the 71-line warning; add persistence behavior tests.
+
+## 2026-12-14 — Extracting dashboard presentation
+
+- **Did:** Moved dashboard layout and child-section composition into `WeatherDashboardView`; `App` retains query, reducer, and persistence state.
+- **Options considered:** Extract presentation while keeping `App` as state owner, move logic to the custom hook, or accept the non-blocking warning. Criteria: state ownership, lint, and prop complexity. Reading: `docs/TASK.md` → Technical Requirements; `docs/hooks.md` → Custom Hooks.
+- **Decision & justification:** Declined — chose the presentational component but gave no reason. Justification still owed.
+- **Concepts explained:** A presentational view receives data and callbacks as props while state ownership can remain in its parent.
+- **TODO:** UI extraction reduced `App` from 71 to 59 lines, but did not clear the 50-line warning; choose the next step. Justification for this choice is still owed.
+
+## 2026-12-14 — Extracting saved-location construction
+
+- **Did:** Moved construction of the `SavedLocation` object into `createSavedLocation`; `App` continues to generate its ID/timestamp and dispatch the add action.
+- **Options considered:** Extract a focused data-construction helper while retaining state in `App`, move saved-location coordination to a custom hook, or accept the warning. Criteria: state ownership, lint, and keeping the helper predictable. Reading: `docs/hooks.md` → Custom Hooks; `docs/TASK.md` → Feature 4.
+- **Decision & justification:** Declined — chose the helper but gave no reason. Justification still owed.
+- **Concepts explained:** Passing ID and fetch time into the helper keeps nondeterministic values outside the object-construction logic.
+- **TODO:** Justification for the helper extraction is still owed.
+
+## 2026-12-14 — Verifying App lint cleanup
+
+- **Did:** Verified `App` after the helper extraction.
+- **Options considered:** No further implementation choice.
+- **Decision & justification:** Prior helper choice remains recorded; justification is still owed.
+- **Concepts explained:** The refactor reduced `App` below the Oxlint function-length limit without changing reducer or storage ownership.
+- **TODO:** None for the lint warning; add persistence behavior tests after choosing the testing strategy.
 - Added Refetch for each saved location: the button dispatches `refetch_started`, and a `useEffect` in `SavedLocationItem` fetches fresh weather when status is `loading`
 - Cleanup with AbortController: if a location is removed during a refetch, the request is cancelled and no state update happens
 - Refetch button is disabled while loading, so there are no duplicate requests
