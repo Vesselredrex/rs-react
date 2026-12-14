@@ -83,3 +83,9 @@
 - **Decision & justification:** Declined — chose `<output>` but gave no reason. Justification still owed.
 - **Concepts explained:** `<output>` is a semantic HTML element that avoids the explicit `role="status"` flagged by lint.
 - **TODO:** Justification for this choice is still owed.
+
+## 2026-12-14 — Decision: useState vs useReducer for saved locations
+
+**Options:** A) useState with a setter in each handler; B) useReducer with one pure reducer function
+**My choice:** B — useReducer
+**Why:** The saved list has 5 different updates (add, remove, refetch start, success and error). With a reducer all of them live in one pure function, so the update logic is in one place, easy to read, and I can test it without rendering components.
