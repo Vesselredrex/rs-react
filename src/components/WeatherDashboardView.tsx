@@ -1,4 +1,5 @@
 import type { Dispatch } from 'react';
+import { ErrorBoundaryDemo } from './ErrorBoundaryDemo';
 import { SavedLocations } from './SavedLocations';
 import { SearchBar } from './SearchBar';
 import { WeatherResultSection } from './WeatherResultSection';
@@ -49,6 +50,8 @@ export function WeatherDashboardView({
         <h2>Saved locations</h2>
         <SavedLocations locations={locations} dispatch={dispatch} />
       </section>
+
+      <ErrorBoundaryDemo />
     </main>
   );
 }
