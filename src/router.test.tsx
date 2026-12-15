@@ -1,15 +1,25 @@
 import { render, screen } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { routes } from './router';
+import { makeCharacter, mockCharactersResponse } from './test/mockFetch';
 
 function renderAt(url: string) {
   const router = createMemoryRouter(routes, { initialEntries: [url] });
   render(<RouterProvider router={router} />);
+  return router;
 }
 
 describe('routes', () => {
+  beforeEach(() => {
+    mockCharactersResponse([makeCharacter(1, 'Rick Sanchez')]);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it('shows the catalog on the home page', async () => {
-    renderAt('/');
+    renderAt('/?page=1');
     expect(await screen.findByRole('heading', { name: /character catalog/iu })).toBeInTheDocument();
   });
 
