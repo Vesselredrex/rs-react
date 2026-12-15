@@ -1,1 +1,26 @@
 # Decision log — Character Catalog (Task 2)
+
+## 2026-12-15 — Session 1
+
+**Done:**
+
+- Created branch `routing_Vesselredrex` from `routing`
+- Installed dependencies and Playwright Chromium, checked dev / lint / test / e2e
+
+**Decision 1: router**
+
+- Choice: React Router
+- Why: It has a simpler start and the course theory covers it, so I can focus on the main topic of the task: URL as state and nested layouts.
+- Alternatives considered: TanStack Router (type-safe routes and search params, but more setup and fewer learning materials)
+
+**Decision 2: React Router mode**
+
+- Choice: data mode (`createBrowserRouter` + `RouterProvider`)
+- Why: Loaders fetch data before the page renders, and the router cancels outdated requests itself, so I don't need to write my own loading state and AbortController logic like in Task 1.
+- Alternatives considered: declarative mode (`<BrowserRouter>` + `<Routes>`, data loading in components with `useEffect`)
+
+**Decision 3: URL schema**
+
+- Choice: everything in query params: `/?page=2&search=rick&details=5`
+- Why: One URL holds the whole screen state (page, search, selected item), so a copied link restores exactly the same view, and opening or closing details only changes one query param.
+- Alternatives considered: `/character/:id?page=2` (details as a nested route), `/:page/:id` (all in the path)
