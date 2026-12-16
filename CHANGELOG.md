@@ -28,3 +28,5 @@
 - Added list page with `loader`, pagination synced to `?page=`, invalid page redirect to `?page=1`
 
 - Added search with React Router `<Form method="get">`: search is stored in `?search=`, a new search resets the page to 1
+
+- Added search with React Router `<Form method="get">`: search is stored in `?search=`, a new search resets the page to 1
