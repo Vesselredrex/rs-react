@@ -1,15 +1,18 @@
 import { useLoaderData, useNavigation } from 'react-router';
 import { Pagination } from '../components/Pagination';
+import { SearchBar } from '../components/SearchBar';
 import type { catalogLoader } from './catalogLoader';
 
 export function CatalogPage() {
-  const { results, info, page } = useLoaderData<typeof catalogLoader>();
+  const { results, info, page, search } = useLoaderData<typeof catalogLoader>();
   const navigation = useNavigation();
   const isLoading = navigation.state === 'loading';
 
   return (
     <section>
       <h1>Character Catalog</h1>
+
+      <SearchBar search={search} />
 
       {isLoading && <output>Loading...</output>}
 

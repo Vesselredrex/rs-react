@@ -26,3 +26,5 @@
 - Alternatives considered: `/character/:id?page=2` (details as a nested route), `/:page/:id` (all in the path)
 
 - Added list page with `loader`, pagination synced to `?page=`, invalid page redirect to `?page=1`
+
+- Added search with React Router `<Form method="get">`: search is stored in `?search=`, a new search resets the page to 1
