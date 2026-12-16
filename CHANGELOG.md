@@ -29,4 +29,13 @@
 
 - Added search with React Router `<Form method="get">`: search is stored in `?search=`, a new search resets the page to 1
 
-- Added search with React Router `<Form method="get">`: search is stored in `?search=`, a new search resets the page to 1
+## 2026-12-16 — Type for character details
+
+- **Did:** Added the `CharacterDetails` interface (extends `Character` with `gender`, `origin`, `location`) to `src/api/characters.ts`. The student supplied the type; the AI inserted it.
+- **Options considered:** None presented; the type follows from Decision 3 (selected item in `?details=`).
+- **Decision & justification:** Unresolved (not student's call) — the AI has not yet asked why these fields were chosen.
+- **Concepts explained:** `interface extends`; a type describes only the response fields the app uses and is not checked at runtime.
+- **TODO:** Decide how the detail view is rendered through `Outlet` with the `?details=` schema, and where its data and loading state are handled.
+
+- Added master-detail: details are an index child route with its own loader, rendered via `Outlet` beside the list; `?details=id` keeps page and search
+- `shouldRevalidate` skips reloading the list when only `details` changes

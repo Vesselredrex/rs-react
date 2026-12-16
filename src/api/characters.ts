@@ -5,7 +5,11 @@ export interface Character {
   species: string;
   image: string;
 }
-
+export interface CharacterDetails extends Character {
+  gender: string;
+  origin: { name: string };
+  location: { name: string };
+}
 export interface PageInfo {
   count: number;
   pages: number;
@@ -47,4 +51,21 @@ export async function fetchCharacters(
     info: { count: data.info.count, pages: data.info.pages },
     results: data.results,
   };
+}
+
+// Returns null when the character does not exist
+export async function fetchCharacter(
+  id: string,
+  signal?: AbortSignal,
+): Promise<CharacterDetails | null> {
+  const response = await fetch(`${API_URL}/${id}`, { signal });
+
+  if (response.status === 404) {
+    return null;
+  }
+  if (!response.ok) {
+    throw new Error('Could not load character details. Please try again.');
+  }
+
+  return (await response.json()) as CharacterDetails;
 }

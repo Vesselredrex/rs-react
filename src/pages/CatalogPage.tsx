@@ -1,4 +1,5 @@
-import { useLoaderData, useNavigation } from 'react-router';
+import { Outlet, useLoaderData, useNavigation } from 'react-router';
+import { CharacterList } from '../components/CharacterList';
 import { Pagination } from '../components/Pagination';
 import { SearchBar } from '../components/SearchBar';
 import type { catalogLoader } from './catalogLoader';
@@ -6,7 +7,13 @@ import type { catalogLoader } from './catalogLoader';
 export function CatalogPage() {
   const { results, info, page, search } = useLoaderData<typeof catalogLoader>();
   const navigation = useNavigation();
-  const isLoading = navigation.state === 'loading';
+
+  // The list is loading only when the page or the search changes
+  const nextParams = navigation.location ? new URLSearchParams(navigation.location.search) : null;
+  const isListLoading =
+    navigation.state === 'loading' &&
+    nextParams !== null &&
+    (nextParams.get('page') !== String(page) || (nextParams.get('search') ?? '') !== search);
 
   return (
     <section>
@@ -14,22 +21,22 @@ export function CatalogPage() {
 
       <SearchBar search={search} />
 
-      {isLoading && <output>Loading...</output>}
+      {isListLoading && <output>Loading...</output>}
 
-      {results.length === 0 ? (
-        <p>No characters found.</p>
-      ) : (
-        <>
-          <ul>
-            {results.map((character) => (
-              <li key={character.id}>
-                {character.name} ({character.species}, {character.status})
-              </li>
-            ))}
-          </ul>
-          <Pagination page={page} totalPages={info.pages} />
-        </>
-      )}
+      <div className="catalog">
+        <div className="catalog__list">
+          {results.length === 0 ? (
+            <p>No characters found.</p>
+          ) : (
+            <>
+              <CharacterList characters={results} />
+              <Pagination page={page} totalPages={info.pages} />
+            </>
+          )}
+        </div>
+
+        <Outlet />
+      </div>
     </section>
   );
 }
