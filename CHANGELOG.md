@@ -24,3 +24,5 @@
 - Choice: everything in query params: `/?page=2&search=rick&details=5`
 - Why: One URL holds the whole screen state (page, search, selected item), so a copied link restores exactly the same view, and opening or closing details only changes one query param.
 - Alternatives considered: `/character/:id?page=2` (details as a nested route), `/:page/:id` (all in the path)
+
+- Added list page with `loader`, pagination synced to `?page=`, invalid page redirect to `?page=1`
