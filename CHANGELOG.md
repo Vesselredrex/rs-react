@@ -39,3 +39,11 @@
 
 - Added master-detail: details are an index child route with its own loader, rendered via `Outlet` beside the list; `?details=id` keeps page and search
 - `shouldRevalidate` skips reloading the list when only `details` changes
+
+**Decision 4: E2E scope and structure**
+
+- Choice: inline Playwright specs in `e2e/catalog.spec.ts` that run against the real Rick & Morty API
+- Scope: pagination (next + browser back), open and close details, details from a copied URL, search (resets page to 1), empty search, 404 page
+- Why: Inline specs are short and easy to read for 4 user flows, so a Page Object would add an extra layer without real benefit; the real API shows the app works the same way a user sees it.
+- Alternatives considered: Page Object helpers; mocking the API with `page.route`
+- Trade-off: tests depend on the real API, so they can be flaky if the API is slow or down; I check only stable data (page 1 starts with Rick Sanchez, id 2 is Morty Smith) and URL behavior
