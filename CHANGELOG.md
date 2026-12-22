@@ -1,1 +1,42 @@
 # Decision log — Mini-shop (Task 3)
+
+## Session 1 — 2026-12-22
+
+### Steps
+
+- Created `state-management_Vesselredrex` from `state-management`, installed dependencies,
+  checked that the starter passes lint, tests and build.
+- Installed Zustand, TanStack Router and Tailwind CSS; connected Tailwind to Vite.
+
+### Decisions
+
+1. **State library: Zustand.** Small API without a Provider or boilerplate; selector hooks
+   (`useCartStore((s) => s.items)`) give each component a subscription to only its slice;
+   the built-in `persist` middleware covers cart persistence (F7).
+   Trade-off: no Immer by default, so every `set()` must return new objects — no direct mutation.
+   Noted: pairs with TanStack Query in Task 4.
+2. **Products source: local `products.json`.** The task is about state, not data fetching;
+   local data makes unit and E2E tests deterministic and offline.
+   Trade-off: I prepare the data and images myself.
+3. **Router: TanStack Router.** I used React Router in Task 2 and want to learn a second
+   approach; it has type-safe routes and search params.
+   Trade-off: a new API to learn.
+4. **Styling: Tailwind CSS v4.** Fast way to build a polished UI; the `dark:` variant can be tied
+   to the `data-theme` attribute that the theme Context sets.
+   Trade-off: an extra dependency and long class lists. It is a utility CSS framework,
+   not a component library (MUI/AntD are forbidden).
+
+## 2026-12-22 — Connect Tailwind CSS to Vite
+
+- **Did:** Added the `@tailwindcss/vite` import and `tailwindcss()` to `plugins` in `vite.config.ts`;
+  restored the project's Oxfmt style after an editor-side reformat switched the file to double quotes.
+  `pnpm format`, `pnpm lint`, `pnpm build` pass.
+- **Options considered:** Covered by the styling decision above (Tailwind CSS v4).
+- **Decision & justification:** Follows decision 4 — "Fast way to build a polished UI; the `dark:`
+  variant can be tied to the `data-theme` attribute that the theme Context sets."
+- **Concepts explained:** A Vite plugin hooks into the dev server and build pipeline; Tailwind v4's
+  plugin scans source files for class names and generates only the CSS that is used.
+- **TODO:** Import Tailwind in the app's CSS entry and confirm a utility class renders.
+
+> **2026-12-22 — Note:** the Session 1 entries above were not written in this AI session; recorded as
+> found.
