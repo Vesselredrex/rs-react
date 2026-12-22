@@ -6,15 +6,21 @@
  * build it in small, understood steps. Replace this component as you go, and
  * record each decision in CHANGELOG.md.
  */
+import { ProductList } from './components/ProductList';
+
 export function App() {
   return (
-    <main>
-      <h1>Mini-shop — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100">
+      <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/80 backdrop-blur dark:border-slate-700 dark:bg-slate-900/80">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+          <h1 className="text-2xl font-extrabold tracking-tight">
+            <span aria-hidden="true">🛍️ </span>Mini-shop
+          </h1>
+        </div>
+      </header>
+      <main className="mx-auto max-w-6xl px-4 py-8">
+        <ProductList />
+      </main>
+    </div>
   );
 }

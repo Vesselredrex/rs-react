@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "title": "Ceramic Coffee Mug",
+    "description": "Matte glaze, 350 ml, keeps the morning cosy.",
+    "price": 14.5,
+    "category": "Kitchen",
+    "emoji": "☕"
+  },
+  {
+    "id": 2,
+    "title": "Wireless Headphones",
+    "description": "Noise cancelling, 30 hours of battery life.",
+    "price": 89.99,
+    "category": "Electronics",
+    "emoji": "🎧"
+  },
+  {
+    "id": 3,
+    "title": "Desk Plant",
+    "description": "Low-maintenance succulent in a concrete pot.",
+    "price": 19,
+    "category": "Home",
+    "emoji": "🪴"
+  },
+  {
+    "id": 4,
+    "title": "Mechanical Keyboard",
+    "description": "Hot-swap switches with warm white backlight.",
+    "price": 74.9,
+    "category": "Electronics",
+    "emoji": "⌨️"
+  },
+  {
+    "id": 5,
+    "title": "Running Sneakers",
+    "description": "Lightweight mesh upper, cushioned sole.",
+    "price": 64,
+    "category": "Sport",
+    "emoji": "👟"
+  },
+  {
+    "id": 6,
+    "title": "Paperback Novel",
+    "description": "A page-turner for long winter evenings.",
+    "price": 11.25,
+    "category": "Books",
+    "emoji": "📘"
+  },
+  {
+    "id": 7,
+    "title": "Scented Candle",
+    "description": "Cedar and vanilla, 40 hours of burn time.",
+    "price": 16.8,
+    "category": "Home",
+    "emoji": "🕯️"
+  },
+  {
+    "id": 8,
+    "title": "Backpack",
+    "description": "Water-resistant, fits a 15-inch laptop.",
+    "price": 49.5,
+    "category": "Travel",
+    "emoji": "🎒"
+  },
+  {
+    "id": 9,
+    "title": "Smart Watch",
+    "description": "Heart-rate, sleep tracking and GPS.",
+    "price": 129,
+    "category": "Electronics",
+    "emoji": "⌚"
+  },
+  {
+    "id": 10,
+    "title": "Yoga Mat",
+    "description": "Non-slip, 6 mm thick, easy to roll.",
+    "price": 27.4,
+    "category": "Sport",
+    "emoji": "🧘"
+  },
+  {
+    "id": 11,
+    "title": "Sunglasses",
+    "description": "Polarised lenses with UV400 protection.",
+    "price": 35,
+    "category": "Travel",
+    "emoji": "🕶️"
+  },
+  {
+    "id": 12,
+    "title": "Chocolate Box",
+    "description": "Twelve hand-made pralines, assorted.",
+    "price": 22.9,
+    "category": "Kitchen",
+    "emoji": "🍫"
+  }
+]

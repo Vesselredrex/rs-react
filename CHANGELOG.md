@@ -25,6 +25,11 @@
    to the `data-theme` attribute that the theme Context sets.
    Trade-off: an extra dependency and long class lists. It is a utility CSS framework,
    not a component library (MUI/AntD are forbidden).
+5. **Store shape: two stores** — `useProductsStore` (catalog) and `useCartStore` (cart).
+   Each store has one responsibility; `persist` can wrap only the cart; each store is tested
+   on its own.
+6. **Cart items as an array `{ id, quantity }[]`.** Easy to render in order and easy to read;
+   lookups use `find`/`map`, which is fine for a small cart.
 
 ## 2026-12-22 — Connect Tailwind CSS to Vite
 
