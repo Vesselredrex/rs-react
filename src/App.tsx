@@ -6,6 +6,7 @@
  * build it in small, understood steps. Replace this component as you go, and
  * record each decision in CHANGELOG.md.
  */
+import { CartBadge } from './components/CartBadge';
 import { ProductList } from './components/ProductList';
 
 export function App() {
@@ -16,6 +17,7 @@ export function App() {
           <h1 className="text-2xl font-extrabold tracking-tight">
             <span aria-hidden="true">🛍️ </span>Mini-shop
           </h1>
+          <CartBadge />
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-4 py-8">

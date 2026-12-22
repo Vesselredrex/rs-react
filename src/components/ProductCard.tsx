@@ -1,4 +1,5 @@
 import type { Product } from '../types/product';
+import { AddToCartControl } from './AddToCartControl';
 
 type ProductCardProps = {
   product: Product;
@@ -29,6 +30,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <p className="text-xl font-bold text-slate-900 dark:text-white">
           {priceFormatter.format(product.price)}
         </p>
+        <AddToCartControl productId={product.id} title={product.title} />
       </div>
     </article>
   );

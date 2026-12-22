@@ -45,3 +45,23 @@
 
 > **2026-12-22 — Note:** the Session 1 entries above were not written in this AI session; recorded as
 > found.
+
+## 2026-12-22 — Wire cart controls into the UI
+
+- **Did:** Rendered `AddToCartControl` under the price in `ProductCard` and `CartBadge` in the
+  `App` header. `pnpm lint`, `pnpm build`, `pnpm test` pass; `pnpm format` fails on four files with
+  double quotes (editor-side formatter), left for the student to fix.
+- **Options considered:** Covered by decisions 5 (two stores) and 6 (`{ id, quantity }[]` items).
+- **Decision & justification:** Follows decisions 5 and 6 above.
+- **Concepts explained:** Each component subscribes to its own slice via a selector
+  (`selectQuantity(id)`, `selectItemCount`), so changing one product's quantity re-renders only the
+  components whose selected value changed.
+- **TODO:** Fix the editor formatter and run `pnpm format:fix`; unit tests for the cart store and
+  both components (coverage bar).
+
+> **2026-12-22 — Note:** decisions 5 and 6, `useCartStore.ts`, `AddToCartControl.tsx` and
+> `CartBadge.tsx` were not written in this AI session; recorded as found.
+
+- Added `useCartStore` (add / remove / set quantity / clear) with immutable updates and
+  selectors `selectItemCount` and `selectQuantity(id)`; each card's control subscribes only to
+  its own quantity, so adding an item re-renders just that control and the header badge.
