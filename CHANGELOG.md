@@ -42,6 +42,11 @@
    `data-theme` on `<html>` in a `useEffect` (the only allowed direct DOM access); Tailwind's
    `dark:` variant reacts to that attribute. The choice survives a reload.
 
+10. **Cart persistence: Zustand `persist` middleware.** Only `items` are saved (`partialize`),
+    not the actions. On load, `merge` validates the stored data and drops anything broken:
+    unknown product ids, non-positive or non-integer quantities, wrong shapes. Broken JSON
+    is ignored, so a bad `localStorage` value cannot crash the app.
+
 ## 2026-12-22 — Connect Tailwind CSS to Vite
 
 - **Did:** Added the `@tailwindcss/vite` import and `tailwindcss()` to `plugins` in `vite.config.ts`;
@@ -124,3 +129,22 @@
   flash light on reload.
 - **TODO:** Run `pnpm format:fix`; check the toggle in the browser; write the full Context-vs-store
   rationale (Feature 6); cart persistence; theme and store tests; update the E2E smoke spec.
+
+> **2026-12-23 — Note:** decision 10 was added to `CHANGELOG.md` directly, not through the
+> AI-maintained record. `cartStorage.ts` was not written in this AI session; recorded as found.
+
+## 2026-12-23 — Persist the cart
+
+- **Did:** Applied the student's supplied code: `useCartStore` is wrapped in `persist`; the actions
+  are unchanged. `pnpm lint`, `pnpm build`, `pnpm test` pass; `pnpm format` fails on
+  `cartStorage.ts`. A one-off script loaded the store with valid data, broken JSON, an unknown id,
+  bad quantities and wrong shapes: valid items were restored and the rest dropped without a crash.
+  Repeated ids are not filtered out.
+- **Options considered:** `persist` middleware, own store subscription, custom hook; criteria: where
+  the sync logic lives, rehydration on load, testability (`docs/state-management.md`).
+- **Decision & justification:** Follows decisions 1 and 10 — "Only `items` are saved (`partialize`),
+  not the actions"; "a bad `localStorage` value cannot crash the app."
+- **Concepts explained:** `persist` writes after each `set` and merges saved data on load; the store is
+  a module singleton, so its state carries over between tests in one file.
+- **TODO:** Run `pnpm format:fix`; decide how to treat repeated ids; decide the testing strategy and
+  E2E scope; store, component and theme tests; Context-vs-store rationale (Feature 6).
