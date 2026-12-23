@@ -148,3 +148,23 @@
   a module singleton, so its state carries over between tests in one file.
 - **TODO:** Run `pnpm format:fix`; decide how to treat repeated ids; decide the testing strategy and
   E2E scope; store, component and theme tests; Context-vs-store rationale (Feature 6).
+
+## 2026-12-23 — Prepare the unit-test environment
+
+- **Did:** Applied the student's supplied line: `vitest.setup.ts` replaces `window.scrollTo` with an
+  empty function, because jsdom does not implement it. The student added the helpers `renderApp`
+  (fresh router with in-memory history) and `resetState` in `src/test/`; not written in this AI
+  session, recorded as found. No new tests yet.
+- **Options considered:** Testing store logic directly vs through components; criteria: what breaks on
+  a refactor, what the user sees, how state is reset between tests (`docs/README.md`).
+- **Decision & justification:** Unresolved (not student's call) — the question was asked in the
+  previous step and has not been answered yet; needed before the tests are written.
+- **Concepts explained:** `persist` writes on every `setState`, so the order of the reset steps decides
+  what is left in `localStorage`.
+- **TODO:** Record the testing strategy; check the order of steps in `resetState`; run
+  `pnpm format:fix`; write store, component and theme tests; E2E scope; Feature 6 rationale.
+
+- Unit tests (Vitest + RTL): store actions and selectors (including an immutability check),
+  storage validation, `useCartLines`, theme context, the add-to-cart control (with a React
+  `Profiler` test proving that only the changed control re-renders), the cart flyout,
+  the cart page and routing. Coverage: statements XX%.
