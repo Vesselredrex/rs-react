@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { Link, Outlet } from '@tanstack/react-router';
 import { CartBadge } from '../components/CartBadge';
 import { CartFlyout } from '../components/CartFlyout';
+import { ThemeToggle } from '../components/ThemeToggle';
 
 const navLink =
   'rounded-full px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800';
@@ -26,7 +27,10 @@ export function RootLayout() {
               Cart
             </Link>
           </nav>
-          <CartBadge onClick={() => setIsCartOpen(true)} />
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <CartBadge onClick={() => setIsCartOpen(true)} />
+          </div>
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-4 py-8">

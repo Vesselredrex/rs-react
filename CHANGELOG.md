@@ -37,6 +37,10 @@
 8. **Cart summary: a flyout panel on the right.** It lives in the root layout, so it stays
    available on every page; it opens from the header cart button and closes with ✕,
    the overlay or Escape.
+9. **Theme: React Context, light by default, saved in `localStorage`.** The theme changes
+   rarely and is read by a few components, so a Context is enough. The provider sets
+   `data-theme` on `<html>` in a `useEffect` (the only allowed direct DOM access); Tailwind's
+   `dark:` variant reacts to that attribute. The choice survives a reload.
 
 ## 2026-12-22 — Connect Tailwind CSS to Vite
 
@@ -103,3 +107,20 @@
   the router renders the matched page asynchronously.
 - **TODO:** Run `pnpm format:fix`; update and run the E2E smoke spec; decide the testing strategy and
   the E2E scope and structure.
+
+> **2026-12-23 — Note:** decision 9 was added to `CHANGELOG.md` directly, not through the
+> AI-maintained record. `src/theme/` and `ThemeToggle.tsx` were not written in this AI session;
+> recorded as found.
+
+## 2026-12-23 — Connect the theme provider and toggle
+
+- **Did:** Applied the student's supplied code: `App` wraps the router in `ThemeProvider`, and
+  `RootLayout` shows `ThemeToggle` next to `CartBadge`. `pnpm lint`, `pnpm build`, `pnpm test` pass;
+  `pnpm format` fails on the four new theme files. The toggle was not checked in a browser.
+- **Options considered:** Covered by decision 9 (theme in Context).
+- **Decision & justification:** Follows decision 9 — "The theme changes rarely and is read by a few
+  components, so a Context is enough."
+- **Concepts explained:** `useEffect` usually runs after the browser paints, so a saved dark theme can
+  flash light on reload.
+- **TODO:** Run `pnpm format:fix`; check the toggle in the browser; write the full Context-vs-store
+  rationale (Feature 6); cart persistence; theme and store tests; update the E2E smoke spec.
