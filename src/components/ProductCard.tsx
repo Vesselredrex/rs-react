@@ -1,14 +1,10 @@
 import type { Product } from '../types/product';
+import { formatPrice } from '../utils/formatPrice';
 import { AddToCartControl } from './AddToCartControl';
 
 type ProductCardProps = {
   product: Product;
 };
-
-const priceFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-});
 
 export function ProductCard({ product }: ProductCardProps) {
   return (
@@ -28,7 +24,7 @@ export function ProductCard({ product }: ProductCardProps) {
         </h2>
         <p className="flex-1 text-sm text-slate-600 dark:text-slate-400">{product.description}</p>
         <p className="text-xl font-bold text-slate-900 dark:text-white">
-          {priceFormatter.format(product.price)}
+          {formatPrice(product.price)}
         </p>
         <AddToCartControl productId={product.id} title={product.title} />
       </div>

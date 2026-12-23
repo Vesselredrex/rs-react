@@ -1,12 +1,18 @@
 import { selectItemCount, useCartStore } from '../store/useCartStore';
 
-export function CartBadge() {
+type CartBadgeProps = {
+  onClick: () => void;
+};
+
+export function CartBadge({ onClick }: CartBadgeProps) {
   const count = useCartStore(selectItemCount);
 
   return (
-    <span
-      aria-label={`Cart: ${count} items`}
-      className="relative flex size-11 items-center justify-center rounded-full bg-slate-100 text-xl dark:bg-slate-800"
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={`Open cart: ${count} items`}
+      className="relative flex size-11 items-center justify-center rounded-full bg-slate-100 text-xl transition hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700"
     >
       <span aria-hidden="true">🛒</span>
       {count > 0 && (
@@ -17,6 +23,6 @@ export function CartBadge() {
           {count}
         </span>
       )}
-    </span>
+    </button>
   );
 }

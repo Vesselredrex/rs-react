@@ -31,6 +31,13 @@
 6. **Cart items as an array `{ id, quantity }[]`.** Easy to render in order and easy to read;
    lookups use `find`/`map`, which is fine for a small cart.
 
+7. **Routing: TanStack Router, code-based.** Routes are declared by hand in `src/router.tsx`
+   (`createRootRoute` / `createRoute`); no Vite plugin and no generated `routeTree.gen.ts`
+   to exclude from lint, format and coverage. Two pages: `/` (products) and `/cart`.
+8. **Cart summary: a flyout panel on the right.** It lives in the root layout, so it stays
+   available on every page; it opens from the header cart button and closes with ✕,
+   the overlay or Escape.
+
 ## 2026-12-22 — Connect Tailwind CSS to Vite
 
 - **Did:** Added the `@tailwindcss/vite` import and `tailwindcss()` to `plugins` in `vite.config.ts`;
@@ -65,3 +72,34 @@
 - Added `useCartStore` (add / remove / set quantity / clear) with immutable updates and
   selectors `selectItemCount` and `selectQuantity(id)`; each card's control subscribes only to
   its own quantity, so adding an item re-renders just that control and the header badge.
+
+> **2026-12-23 — Note:** decisions 7 and 8 were added to `CHANGELOG.md` directly, not through the
+> AI-maintained record. The router, layout, pages, hooks, `formatPrice`, `QuantityStepper` and the
+> cart line/total/flyout components were not written in this AI session; recorded as found.
+
+## 2026-12-23 — Reuse shared stepper and price formatter
+
+- **Did:** Applied the student's supplied code: `ProductCard` uses `formatPrice`, and
+  `AddToCartControl` renders `QuantityStepper` instead of its own buttons. `pnpm lint` and
+  `pnpm test` pass; `pnpm build` fails in `RootLayout.tsx` (`CartBadge` does not accept `onClick`
+  yet); `pnpm format` fails on 13 new files with double quotes.
+- **Options considered:** None new; a refactor within decisions 5, 6 and 8.
+- **Decision & justification:** Unresolved (not student's call) — the reason for extracting the shared
+  component was not asked before the change; asked afterwards.
+- **Concepts explained:** None yet; asked the student which components re-render on a quantity change.
+- **TODO:** Make `CartBadge` a button that accepts `onClick`; connect the router in the app entry;
+  run `pnpm format:fix`; unit tests for the store and components.
+
+## 2026-12-23 — Connect the router in `App`
+
+- **Did:** Applied the student's supplied code: `App` renders `RouterProvider`, and the unit smoke
+  test waits for the products page with `findByRole`. The student turned `CartBadge` into a button
+  with `onClick`, which fixed the build. `pnpm lint`, `pnpm build`, `pnpm test` pass; `pnpm format`
+  fails on 14 files. `e2e/example.spec.ts` was left for the student to update and still expects the
+  old heading; E2E was not run.
+- **Options considered:** Covered by decision 7 (TanStack Router, code-based).
+- **Decision & justification:** Follows decision 7 above.
+- **Concepts explained:** `getByRole` checks once, `findByRole` retries until the element appears;
+  the router renders the matched page asynchronously.
+- **TODO:** Run `pnpm format:fix`; update and run the E2E smoke spec; decide the testing strategy and
+  the E2E scope and structure.
