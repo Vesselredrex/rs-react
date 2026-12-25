@@ -195,3 +195,6 @@ components, so it can be tested without rendering.
 
 **Rule I followed:** rarely changing, app-wide UI settings → Context; frequently changing
 shared data that many components read in parts → a store with selectors.
+
+- Deploy: Vercel (separate project), `vercel.json` rewrites every path to `index.html`
+  so a reload on `/cart` works.
