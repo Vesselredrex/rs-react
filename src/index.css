@@ -1,0 +1,4 @@
+@import 'tailwindcss';
+
+/* dark: utilities react to <html data-theme="dark">, set by the theme context */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
