@@ -175,3 +175,23 @@
   storage validation, `useCartLines`, theme context, the add-to-cart control (with a React
   `Profiler` test proving that only the changed control re-renders), the cart flyout,
   the cart page and routing. Coverage: statements XX%.
+
+## Context vs store
+
+**Theme → React Context.** The theme is one small value (`light` / `dark`) that changes rarely,
+only when the user clicks the toggle. Context is built into React, needs no library, and its
+main drawback — every consumer re-renders when the value changes — does not matter here:
+a theme change _should_ repaint the whole app anyway. The provider also owns the only allowed
+DOM side effect: setting `data-theme` on `<html>` in a `useEffect`.
+
+**Cart → Zustand store.** The cart changes often (every add / +/− / remove), it is read in
+many places (each product card, the header badge, the flyout, the cart page), and it needs
+persistence. In Context, every change would re-render all consumers. With the store, each
+component subscribes to its own slice through a selector — a card's control reads only its own
+quantity, the badge only the total count — so adding one item re-renders just those parts.
+A unit test with React `Profiler` proves that the other cards do not re-render. The store also
+gives the `persist` middleware for `localStorage` and keeps cart logic outside React
+components, so it can be tested without rendering.
+
+**Rule I followed:** rarely changing, app-wide UI settings → Context; frequently changing
+shared data that many components read in parts → a store with selectors.
