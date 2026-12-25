@@ -47,6 +47,13 @@
     unknown product ids, non-positive or non-integer quantities, wrong shapes. Broken JSON
     is ignored, so a bad `localStorage` value cannot crash the app.
 
+11. **E2E: inline Playwright specs in `e2e/shop.spec.ts`.** Four journeys from F9: add to cart
+    and change quantity (plus the flyout total and removing a line), cart persists across
+    navigation and after a reload, theme toggle that survives a reload. Inline steps, because
+    the suite is small and a Page Object would add a layer without real reuse. Role-based
+    locators and web-first assertions, no fixed timeouts. Tests run against the built app
+    (`pnpm build && pnpm preview` in `webServer`); data is local, so the suite is stable.
+
 ## 2026-12-22 — Connect Tailwind CSS to Vite
 
 - **Did:** Added the `@tailwindcss/vite` import and `tailwindcss()` to `plugins` in `vite.config.ts`;
